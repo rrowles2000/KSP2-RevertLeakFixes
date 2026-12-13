@@ -12,17 +12,10 @@ using UnityEngine;
 
 namespace ExitDataSnapshot
 {
-    // 13 Dec 2026. One issue: the revert tracker's launch record aliases the LIVE craft, so a revert keeps the old craft alive.
-    // Evidence: kztest runs 20261213-005601 (stock, 64 of 94 holding chains) and 012126 (46 of 76) pass
-    //   GameInstance.stateRevTracker.exitDataVAB -> SerializedModuleData._dataObject (live ModuleData) -> its delegates -> old Module_* / PartComponent.
-    // Game code (Ksp2Redux 26w47a):
-    //   StateReversionTracker.cs:315   exitDataVAB = SerializationUtility.VesselToSerializable(activeVessel)  (in DelayedStateSave's callback, else branch)
-    //   SerializationUtility.cs:225     new SerializedPartModule(module, cloneModuleData: false)  -> aliases
-    //   SerializedPartModule.cs:63      cloneModuleData ? SerializedModuleData.Snapshot(value) : new SerializedModuleData(value)
-    //   SerializedModuleData.cs:104-111 the aliasing constructor keeps _dataObject = the live instance; :120 Snapshot = JSON copy, "decoupled".
-    // Readers of exitDataVAB afterwards: PositionGantryByVesselSize.cs:228 (location only) and the VAB-launch callback :375 (VAB path, which
-    // sets exitDataVAB itself first, :385 - not touched here). So after the callback has written its buffers (:323-327), each aliasing entry is
-    // swapped for the game's own Snapshot: same data, no live reference.
+    // 13 Dec 2026. Frees memory after Revert to Launch: the revert tracker's launch record (exitDataVAB) refers to the
+    // live craft's module data, which keeps the old craft alive after a revert. After the launch record is written, each such
+    // entry is replaced with the game's own SerializedModuleData.Snapshot (same data, no live reference).
+    // Measured: kztest revert-census runs 20261213-005601 (without) / 101040 (all four mods: 0 earlier-flight objects).
     public class ExitDataSnapshotPlugin : KerbalMod
     {
         public override void OnInitialized()

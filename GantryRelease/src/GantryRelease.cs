@@ -7,12 +7,9 @@ using UnityEngine;
 
 namespace GantryRelease
 {
-    // 13 Dec 2026. One issue: the launch-pad gantry keeps the last vessel it measured.
-    // Game code (Ksp2Redux 26w47a, PositionGantryByVesselSize.cs): _targetVesselBehavior (:70) / _initVesselComponent (:72) are set before each
-    // placement (:120, :136, :242) and read only while placing (UpdateGantryPosition :250-258 and GetSigned... :200); never cleared.
-    // Evidence: kztest 20261213-100410 (revert-census, bare + ExitDataSnapshot + RevertRelease + MessagePoolClear): the only live edge left to the
-    // old craft is PositionGantryByVesselSize._targetVesselBehavior -> VesselBehavior; 248 old sim objects (20 vessels) held after every revert.
-    // Fix: once the gantry is placed (_gantryRepositioned), null both.
+    // 13 Dec 2026. Frees memory after Revert to Launch: the launch-pad gantry keeps the vessel it last measured
+    // (_targetVesselBehavior / _initVesselComponent). Once the gantry is placed (_gantryRepositioned), both are released.
+    // Measured: kztest 20261213-100410 (without) / 101040 (with: 0 earlier-flight objects after 3 reverts).
     public class GantryReleasePlugin : KerbalMod
     {
         public override void OnInitialized()

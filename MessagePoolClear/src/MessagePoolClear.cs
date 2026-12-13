@@ -8,12 +8,9 @@ using UnityEngine;
 
 namespace MessagePoolClear
 {
-    // 13 Dec 2026. One issue: recycled vessel messages keep their vessel.
-    // Game code (Ksp2Redux 26w47a): MessageCenter.RecycleMessage (MessageCenter.cs:193-204) calls message.Clear() and pools the message.
-    // VesselMessage.Clear (VesselMessage.cs:20-23) sets Vessel = null, but subclasses override Clear() without base.Clear(),
-    // e.g. VesselSituationChangedMessage.cs:21-25, VesselLaunchedMessage.cs:22-26 -> the pooled message holds its last VesselComponent.
-    // Evidence: kztest 20261213-095018 / 095711 (revert-census, bare): live edge VesselSituationChangedMessage.<Vessel>k__BackingField -> old
-    // VesselComponent after reverts. Fix: postfix every such Clear() override with Vessel = null (what base.Clear does).
+    // 13 Dec 2026. Frees memory after Revert to Launch: vessel messages recycled into the message pool can keep the
+    // vessel they last carried. A postfix on each VesselMessage subclass's Clear() sets Vessel = null when the message is recycled.
+    // Measured: kztest 20261213-095018 / 095711 / 100410 (revert-census).
     public class MessagePoolClearPlugin : KerbalMod
     {
         public override void OnInitialized()

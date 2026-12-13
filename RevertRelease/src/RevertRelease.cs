@@ -8,13 +8,9 @@ using UnityEngine;
 
 namespace RevertRelease
 {
-    // 13 Dec 2026. The game's revert tracker keeps one whole craft for the rest of the session (release test, kztest runs
-    // 20261213-084715 / 085054: nulling these two fields on the main menu freed 20 vessels' sim objects and 451 MB of Mono heap).
-    // StateReversionTracker.cs (Ksp2Redux 26w47a):
-    //   _activeVessel (:89) is written and read only inside the DelayedStateSave callback (:313-323) - never read afterwards.
-    //   exitDataVAB (:81) is read later: PositionGantryByVesselSize (:228) and the VAB-launch callback (:375), so it stays during a session.
-    //   ResetRevertDataAction.DoAction (:49-55, quit to menu) clears the save buffers but neither field; Shutdown (:145-152) only unsubscribes.
-    // So: after a revert, let go of _activeVessel; when the revert data is reset (session end), also exitDataVAB.
+    // 13 Dec 2026. Frees memory after Revert to Launch: releases the revert tracker's vessel (_activeVessel) after a revert,
+    // and _activeVessel + the launch record (exitDataVAB) when the revert data is reset at the end of a session.
+    // Measured: kztest 20261213-084715 / 085054 (releasing both on the main menu freed 20 vessels and 451 MB of Mono heap).
     public class RevertReleasePlugin : KerbalMod
     {
         public override void OnInitialized()
