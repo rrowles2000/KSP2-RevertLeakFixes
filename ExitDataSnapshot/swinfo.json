@@ -1,0 +1,14 @@
+{
+  "spec": "2.0",
+  "mod_id": "ExitDataSnapshot",
+  "name": "Exit Data Snapshot",
+  "author": "rrowles2000",
+  "description": "The revert tracker's launch record (StateReversionTracker.exitDataVAB) aliases the live craft's module data, so every revert keeps the old craft alive. Replaces those references with the game's own value snapshots.",
+  "source": "https://github.com/rrowles2000/KSP2-RevertLeakFixes",
+  "version": "0.1.0",
+  "version_check": "",
+  "ksp2_version": { "min": "0.2.8.5", "max": "*" },
+  "dependencies": [ { "id": "SpaceWarp2", "version": { "min": "2.0.0", "max": "*" } } ],
+  "conflicts": [],
+  "main_assembly": "ExitDataSnapshot.dll"
+}
