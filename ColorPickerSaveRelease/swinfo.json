@@ -1,0 +1,25 @@
+{
+  "spec": "2.0",
+  "mod_id": "ColorPickerSaveRelease",
+  "name": "Color Picker Save Release",
+  "author": "rrowles2000",
+  "description": "Frees memory after leaving the VAB: the color picker's campaign save entry stops referring to the closed picker (saved data kept).",
+  "source": "https://github.com/rrowles2000/KSP2-RevertLeakFixes",
+  "version": "0.2.0",
+  "version_check": "",
+  "ksp2_version": {
+    "min": "0.2.9",
+    "max": "*"
+  },
+  "dependencies": [
+    {
+      "id": "SpaceWarp2",
+      "version": {
+        "min": "2.0.0",
+        "max": "*"
+      }
+    }
+  ],
+  "conflicts": [],
+  "main_assembly": "ColorPickerSaveRelease.dll"
+}

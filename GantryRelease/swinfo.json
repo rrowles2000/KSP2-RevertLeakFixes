@@ -5,9 +5,9 @@
   "author": "rrowles2000",
   "description": "Frees memory after Revert to Launch: releases the vessel the launch-pad gantry measured once the gantry is placed.",
   "source": "https://github.com/rrowles2000/KSP2-RevertLeakFixes",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "version_check": "",
-  "ksp2_version": { "min": "0.2.8.5", "max": "*" },
+  "ksp2_version": { "min": "0.2.9", "max": "*" },
   "dependencies": [ { "id": "SpaceWarp2", "version": { "min": "2.0.0", "max": "*" } } ],
   "conflicts": [],
   "main_assembly": "GantryRelease.dll"
