@@ -16,7 +16,7 @@ namespace RevertRelease
         public override void OnInitialized()
         {
             base.OnInitialized();
-            try { new Harmony("RevertRelease").PatchAll(typeof(RevertReleasePlugin).Assembly); Debug.Log("[RevertRelease] patched"); }
+            try { var h = new Harmony("RevertRelease"); h.PatchAll(typeof(RevertReleasePlugin).Assembly); Debug.Log("[RevertRelease] patched"); RevertLeakFixes.PatchCheck.Watch(h, "RevertRelease"); }
             catch (Exception e) { Debug.LogError("[RevertRelease] not patched: " + e.Message); }
         }
     }

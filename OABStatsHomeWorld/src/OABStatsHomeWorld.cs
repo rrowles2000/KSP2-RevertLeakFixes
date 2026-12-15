@@ -15,7 +15,7 @@ namespace OABStatsHomeWorld
         public override void OnInitialized()
         {
             base.OnInitialized();
-            try { new Harmony("OABStatsHomeWorld").PatchAll(typeof(OABStatsHomeWorldPlugin).Assembly); Debug.Log("[OABStatsHomeWorld] patched"); }
+            try { var h = new Harmony("OABStatsHomeWorld"); h.PatchAll(typeof(OABStatsHomeWorldPlugin).Assembly); Debug.Log("[OABStatsHomeWorld] patched"); RevertLeakFixes.PatchCheck.Watch(h, "OABStatsHomeWorld"); }
             catch (Exception e) { Debug.LogError("[OABStatsHomeWorld] not patched: " + e.Message); }
         }
     }

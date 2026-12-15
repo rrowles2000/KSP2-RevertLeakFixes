@@ -32,7 +32,7 @@ namespace MessagePoolClear
                     h.Patch(m, postfix: post);
                     names.Add(t.Name);
                 }
-                Debug.Log("[MessagePoolClear] patched Clear() of " + names.Count + " vessel messages: " + string.Join(", ", names));
+                Debug.Log("[MessagePoolClear] patched Clear() of " + names.Count + " vessel messages: " + string.Join(", ", names)); RevertLeakFixes.PatchCheck.Watch(h, "MessagePoolClear");
             }
             catch (Exception e) { Debug.LogError("[MessagePoolClear] not patched: " + e); }
         }

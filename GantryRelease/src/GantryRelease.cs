@@ -23,7 +23,7 @@ namespace GantryRelease
         public override void OnInitialized()
         {
             base.OnInitialized();
-            try { new Harmony("GantryRelease").PatchAll(typeof(GantryReleasePlugin).Assembly); Debug.Log("[GantryRelease] patched"); }
+            try { var h = new Harmony("GantryRelease"); h.PatchAll(typeof(GantryReleasePlugin).Assembly); Debug.Log("[GantryRelease] patched"); RevertLeakFixes.PatchCheck.Watch(h, "GantryRelease"); }
             catch (Exception e) { Debug.LogError("[GantryRelease] not patched: " + e); }
         }
     }

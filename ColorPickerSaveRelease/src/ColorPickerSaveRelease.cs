@@ -19,7 +19,7 @@ namespace ColorPickerSaveRelease
         public override void OnInitialized()
         {
             base.OnInitialized();
-            try { new Harmony("ColorPickerSaveRelease").PatchAll(typeof(ColorPickerSaveReleasePlugin).Assembly); Debug.Log("[ColorPickerSaveRelease] patched"); }
+            try { var h = new Harmony("ColorPickerSaveRelease"); h.PatchAll(typeof(ColorPickerSaveReleasePlugin).Assembly); Debug.Log("[ColorPickerSaveRelease] patched"); RevertLeakFixes.PatchCheck.Watch(h, "ColorPickerSaveRelease"); }
             catch (Exception e) { Debug.LogError("[ColorPickerSaveRelease] not patched: " + e.Message); }
         }
     }

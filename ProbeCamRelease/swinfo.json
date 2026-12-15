@@ -1,0 +1,25 @@
+{
+  "spec": "2.0",
+  "mod_id": "ProbeCamRelease",
+  "name": "Probe Cam Release",
+  "author": "rrowles2000",
+  "description": "Frees memory after a scene change: a probe part's portrait camera lets go of the part when the part is unloaded.",
+  "source": "https://github.com/rrowles2000/KSP2-RevertLeakFixes",
+  "version": "0.2.0",
+  "version_check": "",
+  "ksp2_version": {
+    "min": "0.2.9",
+    "max": "*"
+  },
+  "dependencies": [
+    {
+      "id": "SpaceWarp2",
+      "version": {
+        "min": "2.0.0",
+        "max": "*"
+      }
+    }
+  ],
+  "conflicts": [],
+  "main_assembly": "ProbeCamRelease.dll"
+}

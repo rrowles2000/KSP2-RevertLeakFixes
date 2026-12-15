@@ -25,8 +25,8 @@ namespace ExitDataSnapshot
             {
                 var target = Patch.FindCallback();
                 if (target == null) { Debug.LogError("[ExitDataSnapshot] DelayedStateSave callback not found - not patched"); return; }
-                new Harmony("ExitDataSnapshot").Patch(target, postfix: new HarmonyMethod(typeof(Patch), nameof(Patch.Postfix)));
-                Debug.Log("[ExitDataSnapshot] patched " + target.DeclaringType.Name + "." + target.Name);
+                var h = new Harmony("ExitDataSnapshot"); h.Patch(target, postfix: new HarmonyMethod(typeof(Patch), nameof(Patch.Postfix)));
+                Debug.Log("[ExitDataSnapshot] patched " + target.DeclaringType.Name + "." + target.Name); RevertLeakFixes.PatchCheck.Watch(h, "ExitDataSnapshot");
             }
             catch (Exception e) { Debug.LogError("[ExitDataSnapshot] not patched: " + e); }
         }

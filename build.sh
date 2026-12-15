@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Builds (and, unless NOINSTALL=1, installs) all eight mods. Each mod also builds alone: <Mod>/build.sh
+# Builds (and, unless NOINSTALL=1, installs) all ten mods. Each mod also builds alone: <Mod>/build.sh
 # Needs mono + the Roslyn csc.exe (found under Steam's Proton/wine mono; or set CSC=) and the game at $KSP2.
 # PACK=1 also writes dist/<Mod>-<version>.zip (BepInEx/SpaceWarp layout: <Mod>/<dll + swinfo.json>).
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")"
-for m in ExitDataSnapshot RevertRelease MessagePoolClear GantryRelease EngineColliderPrune OABEventsRelease ColorPickerSaveRelease OABStatsHomeWorld; do
+for m in ExitDataSnapshot RevertRelease MessagePoolClear GantryRelease EngineColliderPrune OABEventsRelease ColorPickerSaveRelease OABStatsHomeWorld ActionGroupRelease ProbeCamRelease; do
   echo "== $m"; NOINSTALL="${NOINSTALL:-}" "$m/build.sh"
   if [ "${PACK:-}" = 1 ]; then
     v=$(python3 -c "import json;print(json.load(open('$m/swinfo.json'))['version'])")

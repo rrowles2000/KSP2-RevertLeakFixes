@@ -1,0 +1,25 @@
+{
+  "spec": "2.0",
+  "mod_id": "ActionGroupRelease",
+  "name": "Action Group Release",
+  "author": "rrowles2000",
+  "description": "Frees memory after a scene change: part actions stop listening to the part data when the part's module is destroyed.",
+  "source": "https://github.com/rrowles2000/KSP2-RevertLeakFixes",
+  "version": "0.2.0",
+  "version_check": "",
+  "ksp2_version": {
+    "min": "0.2.9",
+    "max": "*"
+  },
+  "dependencies": [
+    {
+      "id": "SpaceWarp2",
+      "version": {
+        "min": "2.0.0",
+        "max": "*"
+      }
+    }
+  ],
+  "conflicts": [],
+  "main_assembly": "ActionGroupRelease.dll"
+}

@@ -12,7 +12,7 @@ mkdir -p obj
   echo "-target:library -nostdlib+ -langversion:9.0 -optimize+ -nologo"
   echo "-out:obj/EngineColliderPrune.dll"
   for dll in "$MANAGED"/*.dll; do echo "-r:\"$dll\""; done
-  echo src/*.cs
+  echo src/*.cs ../Common/*.cs
 } > obj/csc.rsp
 mono "$CSC" @obj/csc.rsp
 [ "${NOINSTALL:-}" = 1 ] && exit 0

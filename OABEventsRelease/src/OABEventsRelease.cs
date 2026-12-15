@@ -16,7 +16,7 @@ namespace OABEventsRelease
         public override void OnInitialized()
         {
             base.OnInitialized();
-            try { new Harmony("OABEventsRelease").PatchAll(typeof(OABEventsReleasePlugin).Assembly); Debug.Log("[OABEventsRelease] patched"); }
+            try { var h = new Harmony("OABEventsRelease"); h.PatchAll(typeof(OABEventsReleasePlugin).Assembly); Debug.Log("[OABEventsRelease] patched"); RevertLeakFixes.PatchCheck.Watch(h, "OABEventsRelease"); }
             catch (Exception e) { Debug.LogError("[OABEventsRelease] not patched: " + e.Message); }
         }
     }
