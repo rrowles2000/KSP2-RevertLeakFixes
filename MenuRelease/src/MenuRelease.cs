@@ -162,11 +162,23 @@ namespace MenuRelease
             });
             // StagingDataProvider.Reset releases its data source but keeps VesselDeltaV (the last vessel's delta-v component, and
             // through it every part); each reader fetches it again from the data source when it is null
+            // ResourceDataProvider.Reset likewise unsubscribes from the last vessel's staging component but keeps it in
+            // _stagingComponent, and through its VesselDVComponent the same delta-v component; SyncTo sets it again on the next vessel
             Step("staging-deltav", () =>
             {
-                var s = Path(game, "ViewController.DataProvider.StagingDataProvider"); if (s == null) return "none";
-                if (Get(s, "VesselDeltaV") == null) return "already null";
-                SetNull(s, "VesselDeltaV"); return null;
+                var dp = Path(game, "ViewController.DataProvider"); if (dp == null) return "none";
+                int n = 0;
+                var s = Get(dp, "StagingDataProvider");
+                if (s != null && Get(s, "VesselDeltaV") != null) { SetNull(s, "VesselDeltaV"); n++; }
+                var r = Get(dp, "ResourceDataProvider");
+                var sc = Get(r, "_stagingComponent");
+                if (sc != null)
+                {
+                    var h = Delegate.CreateDelegate(typeof(Action), r, AccessTools.Method(r.GetType(), "OnStagingStackChanged"));
+                    sc.GetType().GetEvent("StagingStackChanged", All).RemoveEventHandler(sc, h);
+                    SetNull(r, "_stagingComponent"); n++;
+                }
+                return n + " cleared";
             });
             Step("pqs-vessel", () =>
             {
