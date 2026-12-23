@@ -11,6 +11,9 @@ namespace ActionGroupRelease
     // to its property's OnChangedValue. That property belongs to the part's module data, which can outlive the part's view
     // module (the vessel stays in the simulation while its view is rebuilt per scene), so each old view module stayed in memory
     // through its actions. When a part module is destroyed, its actions stop listening before the module drops them.
+    // 23 Dec 2026 (leak L0e7a38). The vessel's own action group lists (VesselComponent._actionGroupList) keep the actions too, and
+    // are not emptied when the view goes, so after a revert the old vessels still held every old module. Each action now also
+    // lets go of the module's method (the game's own "no action bound" takes its place), whatever still holds the action.
     public class ActionGroupReleasePlugin : KerbalMod
     {
         public override void OnInitialized()
@@ -34,10 +37,12 @@ namespace ActionGroupRelease
             for (int i = 0; i < actions.Count; i++)
             {
                 var a = actions[i];
-                var prop = a?.StateProperty;
-                if (prop == null) continue;
+                if (a == null) continue;
+                var prop = a.StateProperty;
                 try
                 {
+                    a.InternalBindDelegate(null);
+                    if (prop == null) continue;
                     prop.OnChangedValue -= (Action<bool>)Delegate.CreateDelegate(typeof(Action<bool>), a, Handler);
                     if (++released == 1 || released % 1000 == 0) Debug.Log("[ActionGroupRelease] actions released: " + released);
                 }
