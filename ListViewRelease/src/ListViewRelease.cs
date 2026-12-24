@@ -19,7 +19,7 @@ namespace ListViewRelease
         public override void OnInitialized()
         {
             base.OnInitialized();
-            try { Tally.Create(); var h = new Harmony("ListViewRelease"); h.PatchAll(typeof(ListViewReleasePlugin).Assembly); Debug.Log("[ListViewRelease] patched"); RevertLeakFixes.PatchCheck.Watch(h, "ListViewRelease"); }
+            try { var h = new Harmony("ListViewRelease"); h.PatchAll(typeof(ListViewReleasePlugin).Assembly); Debug.Log("[ListViewRelease] patched"); RevertLeakFixes.PatchCheck.Watch(h, "ListViewRelease"); }
             catch (Exception e) { Debug.LogError("[ListViewRelease] not patched: " + e); }
         }
     }
@@ -42,29 +42,19 @@ namespace ListViewRelease
         }
     }
 
-    // Many lists go at once: one log line for them all, 2 s after the first. Switched off in between.
-    class Tally : MonoBehaviour
+    // Many lists go at once: one log line for them all, just before the next frame is drawn. The callback is static and removed
+    // again when it has run, so nothing stays behind (0.1.0 used a helper object, which did not survive the way to the menu).
+    static class Tally
     {
-        static Tally instance;
-        int count; float due;
+        static int count;
 
-        internal static void Create()
-        {
-            var go = new GameObject("ListViewRelease.Tally"); DontDestroyOnLoad(go);
-            instance = go.AddComponent<Tally>(); instance.enabled = false;
-        }
+        internal static void Add() { if (count++ == 0) Canvas.willRenderCanvases += Report; }
 
-        internal static void Add()
+        static void Report()
         {
-            if (instance == null) return;
-            if (instance.count++ == 0) { instance.due = Time.realtimeSinceStartup + 2; instance.enabled = true; }
-        }
-
-        void Update()
-        {
-            if (Time.realtimeSinceStartup < due) return;
+            Canvas.willRenderCanvases -= Report;
             Debug.Log("[ListViewRelease] let go of " + count + " destroyed list(s)");
-            count = 0; enabled = false;
+            count = 0;
         }
     }
 }
