@@ -1,0 +1,14 @@
+{
+  "spec": "2.0",
+  "mod_id": "MapListRelease",
+  "name": "Map List Release",
+  "author": "rrowles2000",
+  "description": "Frees memory after closing the map: the list of map entries by type lets go of the closed map's entries, and with them the old craft.",
+  "source": "https://github.com/rrowles2000/KSP2-RevertLeakFixes",
+  "version": "0.1.0",
+  "version_check": "",
+  "ksp2_version": { "min": "0.2.9", "max": "*" },
+  "dependencies": [ { "id": "SpaceWarp2", "version": { "min": "2.0.0", "max": "*" } } ],
+  "conflicts": [],
+  "main_assembly": "MapListRelease.dll"
+}
