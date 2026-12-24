@@ -1,0 +1,14 @@
+{
+  "spec": "2.0",
+  "mod_id": "MenuCameraRelease",
+  "name": "Menu Camera Release",
+  "author": "rrowles2000",
+  "description": "Frees memory on the main menu: the graphics manager lets go of the first main menu's camera.",
+  "source": "https://github.com/rrowles2000/KSP2-RevertLeakFixes",
+  "version": "0.1.0",
+  "version_check": "",
+  "ksp2_version": { "min": "0.2.9", "max": "*" },
+  "dependencies": [ { "id": "SpaceWarp2", "version": { "min": "2.0.0", "max": "*" } } ],
+  "conflicts": [],
+  "main_assembly": "MenuCameraRelease.dll"
+}
