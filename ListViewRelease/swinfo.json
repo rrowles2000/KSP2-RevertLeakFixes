@@ -1,0 +1,14 @@
+{
+  "spec": "2.0",
+  "mod_id": "ListViewRelease",
+  "name": "List View Release",
+  "author": "rrowles2000",
+  "description": "Frees memory after a window is closed for good: its lists stop listening to game data that lives on, so the closed window can be freed.",
+  "source": "https://github.com/rrowles2000/KSP2-RevertLeakFixes",
+  "version": "0.1.0",
+  "version_check": "",
+  "ksp2_version": { "min": "0.2.9", "max": "*" },
+  "dependencies": [ { "id": "SpaceWarp2", "version": { "min": "2.0.0", "max": "*" } } ],
+  "conflicts": [],
+  "main_assembly": "ListViewRelease.dll"
+}
