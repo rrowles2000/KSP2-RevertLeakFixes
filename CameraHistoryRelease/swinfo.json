@@ -1,0 +1,14 @@
+{
+  "spec": "2.0",
+  "mod_id": "CameraHistoryRelease",
+  "name": "Camera History Release",
+  "author": "rrowles2000",
+  "description": "Frees memory on the main menu: the check for sudden camera jumps lets go of the last flight's camera, and with it the old craft.",
+  "source": "https://github.com/rrowles2000/KSP2-RevertLeakFixes",
+  "version": "0.1.0",
+  "version_check": "",
+  "ksp2_version": { "min": "0.2.9", "max": "*" },
+  "dependencies": [ { "id": "SpaceWarp2", "version": { "min": "2.0.0", "max": "*" } } ],
+  "conflicts": [],
+  "main_assembly": "CameraHistoryRelease.dll"
+}
