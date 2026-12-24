@@ -1,0 +1,14 @@
+{
+  "spec": "2.0",
+  "mod_id": "ScannerWindowRevertRelease",
+  "name": "Scanner Window Revert Release",
+  "author": "rrowles2000",
+  "description": "Frees memory after a revert or on entering the VAB: the closed resource scanner window lets go of a craft that is no longer in the game.",
+  "source": "https://github.com/rrowles2000/KSP2-RevertLeakFixes",
+  "version": "0.1.0",
+  "version_check": "",
+  "ksp2_version": { "min": "0.2.9", "max": "*" },
+  "dependencies": [ { "id": "SpaceWarp2", "version": { "min": "2.0.0", "max": "*" } } ],
+  "conflicts": [],
+  "main_assembly": "ScannerWindowRevertRelease.dll"
+}
