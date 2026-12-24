@@ -1,0 +1,14 @@
+{
+  "spec": "2.0",
+  "mod_id": "DebrisListRelease",
+  "name": "Debris List Release",
+  "author": "rrowles2000",
+  "description": "Frees memory after leaving a flight: the list used to check the debris limit is emptied, so debris of the last game is not kept.",
+  "source": "https://github.com/rrowles2000/KSP2-RevertLeakFixes",
+  "version": "0.1.0",
+  "version_check": "",
+  "ksp2_version": { "min": "0.2.9", "max": "*" },
+  "dependencies": [ { "id": "SpaceWarp2", "version": { "min": "2.0.0", "max": "*" } } ],
+  "conflicts": [],
+  "main_assembly": "DebrisListRelease.dll"
+}
