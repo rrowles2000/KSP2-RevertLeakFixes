@@ -161,7 +161,7 @@ To undo a mod, close the game and delete its folder from `<KSP2>/mods/`.
 
 Each mod is a SpaceWarp 2 mod; some use Harmony. `./build.sh` builds every mod except MenuRelease against the installed game
 (`KSP2=` path to the game folder; `CSC=` path to Roslyn `csc.exe`; needs mono) and copies them to `<game>/mods/<Mod>/`. This
-includes WindSamplerRelease, which is not in the tested set. `<Mod>/build.sh` builds one mod. `NOINSTALL=1` builds only, and
+includes WindSamplerRelease (tested 21 and 26 Dec 2026). `<Mod>/build.sh` builds one mod. `NOINSTALL=1` builds only, and
 `PACK=1` also writes zips to `dist/`.
 
 MIT licence.

@@ -6,10 +6,10 @@ All the memory leak fixes of this repository in one mod, each with its own switc
 In the game's settings, on the mod's own page (Leak Pack); also in `LeakPack-config.json` in the mod's folder.
 - A switch counts **from the next start of the game**. A fix that is off is not loaded at all.
 - "Leak Pack" (first switch) turns all of them off or on together.
-- 61 fixes are on. WindSamplerRelease is in the pack but **off**: it has never been flown.
+- All 62 fixes are on. WindSamplerRelease was off until 26 Dec 2026; flown on its own on 21 Dec and in the pack on 26 Dec, its 12 old renderers are gone.
 - MenuRelease is not in the pack. It was an early try at the main-menu leaks; the single fixes came after it and clear most of the same places.
 - If a single mod is also installed, that one is used and the pack leaves its fix out (Player.log says so).
-- Player.log: `[LeakPack] started: 61 of 62 fixes working; switched off: WindSamplerRelease`, and `[LeakPack] not working: ...` if a game update broke one.
+- Player.log: `[LeakPack] started: 62 of 62 fixes working` (a fix that is off is named there), and `[LeakPack] not working: ...` if a game update broke one.
 
 ## Source
 - `../<Name>/src`: the fixes. The pack compiles the **same files** as the single mods, so change a fix there and build both.
@@ -23,11 +23,15 @@ In the game's settings, on the mod's own page (Leak Pack); also in `LeakPack-con
 - SameIL: every method of the fixes against the DLLs of the single mods. 26 Dec 2026: 428 the same, 0 differences.
 - PatchSet: the patches each fix puts on the game's real code, pack against single mods: equal. Seven fixes cannot be patched on system Mono (either way), so only a flight shows those.
 
-Flown 26 Dec 2026, both without exceptions, broken patches or errors from a fix; `61 of 62 fixes working`:
+Flown 26 Dec 2026, all without exceptions, broken patches or errors from a fix (the first two with 61 fixes, before WindSamplerRelease was on):
 
 | Flight | Single mods | Pack |
 |---|---|---|
 | `leak`, memory held at start / after 4 more loads | 833 / 857 MB (pack_leak) | 832 / 856 MB (leakpack_leak); 0 old simulation objects |
 | `revert-menu`, old simulation objects after the revert / on the main menu | not flown with all of them | 0 / 3 (leakpack_menu); 3 is also what the 61 single mods left in the VAB test |
+| VAB, launch, 3 reverts: old simulation objects after revert 1 / 2 / 3 | not flown with all of them | 10,769 / 11,207 / 0 (leakpack_vab) |
+| `leakpack-switch`: Closed Window Release off, main menu | - | the closed windows are held again (11 more places), the rest is not; 3 old simulation objects (leakpack_switch) |
 
-32 MB of the 857 / 856 MB is the test tool's own list. Not flown with the pack: the VAB, leaving a flight for the VAB, a switch turned off, the settings page.
+32 MB of the 857 / 856 MB is the test tool's own list. Not checked: the settings page.
+
+Known and open: after a VAB launch the old craft is sometimes still held after a revert; in some flights a later revert lets it go, in two (19 Dec) it was still held after the third. It comes and goes, and was there before the pack and without WindSamplerRelease (13 and 19 Dec flights). Cause not found.

@@ -45,6 +45,9 @@ namespace RevertLeakFixes
             at = 0; next = now + 5;
         }
 
+        // the game destroys this object when it goes back to the main menu
+        void OnDestroy() { if (ReferenceEquals(watcher, this)) watcher = null; }
+
         static readonly MethodBase[] one = new MethodBase[1];
 
         static bool Ok(long p, IntPtr buf, bool write)

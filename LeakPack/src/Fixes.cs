@@ -41,6 +41,7 @@ namespace LeakPack
             Add<StagingPanelRelease.StagingPanelReleasePlugin>("Staging Panel Release", "Frees memory after leaving a flight or the VAB: the staging panel no longer leaves an unused link behind that keeps the closed panel in memory.");
             Add<TerrainDataRelease.TerrainDataReleasePlugin>("Terrain Data Release", "Frees memory after leaving a flight: a destroyed planet surface lets go of its terrain height data.");
             Add<ViewMapRelease.ViewMapReleasePlugin>("View Map Release", "Frees memory during a long session: the table that matches parts to their visible objects drops the entries the game only blanks.");
+            Add<WindSamplerRelease.WindSamplerReleasePlugin>("Wind Sampler Release", "Frees memory after a camera change: plants let go of the wind-sampler renderers that were replaced.");
 
             section = "On the main menu";
             Add<CameraHistoryRelease.CameraHistoryReleasePlugin>("Camera History Release", "Frees memory on the main menu: the check for sudden camera jumps lets go of the last flight's camera, and with it the old craft.");
@@ -71,9 +72,6 @@ namespace LeakPack
             Add<StructuralForceRelease.StructuralForceReleasePlugin>("Structural Force Release", "Frees memory on the main menu: the structural physics lets go of the last game's parts.");
             Add<TerrainReferenceRelease.TerrainReferenceReleasePlugin>("Terrain Reference Release", "Frees memory on the main menu: the atmosphere rendering lets go of the last game's planet surface.");
             Add<TerrainVesselRelease.TerrainVesselReleasePlugin>("Terrain Vessel Release", "Frees memory on the main menu: destroyed planet terrain lets go of the last vessel.");
-
-            section = "Not tested yet";
-            Add<WindSamplerRelease.WindSamplerReleasePlugin>("Wind Sampler Release", "Frees memory after a camera change: plants let go of the wind-sampler renderers that were replaced.", false);
         }
     }
 }
