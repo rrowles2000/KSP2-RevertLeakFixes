@@ -29,9 +29,9 @@ Flown 26 Dec 2026, all without exceptions, broken patches or errors from a fix (
 |---|---|---|
 | `leak`, memory held at start / after 4 more loads | 833 / 857 MB (pack_leak) | 832 / 856 MB (leakpack_leak); 0 old simulation objects |
 | `revert-menu`, old simulation objects after the revert / on the main menu | not flown with all of them | 0 / 3 (leakpack_menu); 3 is also what the 61 single mods left in the VAB test |
-| VAB, launch, 3 reverts: old simulation objects after revert 1 / 2 / 3 | not flown with all of them | 10,769 / 11,207 / 0 (leakpack_vab) |
+| VAB, launch, 3 reverts: old simulation objects after revert 1 / 2 / 3 | not flown with all of them | 57 / 0 / 0 (pack_wiped, 2 flights); 10,769 / 11,207 / 0 in leakpack_vab, see below |
 | `leakpack-switch`: Closed Window Release off, main menu | - | the closed windows are held again (11 more places), the rest is not; 3 old simulation objects (leakpack_switch) |
 
 32 MB of the 857 / 856 MB is the test tool's own list. Not checked: the settings page.
 
-Known and open: after a VAB launch the old craft is sometimes still held after a revert; in some flights a later revert lets it go, in two (19 Dec) it was still held after the third. It comes and goes, and was there before the pack and without WindSamplerRelease (13 and 19 Dec flights). Cause not found.
+The 10,769 / 11,207 of leakpack_vab came from the test tool: old copies of its heap snapshot's table still named the craft. With the table wiped after each snapshot (pack_wiped, 2 flights) and with no snapshot at all (pack_nosnap, 3 flights) it is 57 after the first revert (19 different objects) and 0 after each later one.
