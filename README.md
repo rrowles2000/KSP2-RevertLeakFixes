@@ -6,6 +6,8 @@ its own and is safe to remove.
 
 The repository holds 63 mods. 61 of them have been flown together; two have not (see the end of the list).
 
+**[LeakPack](LeakPack/README.md) is all of them in one mod**, with a switch for each fix. Use either the pack or the single mods.
+
 These are stopgap mods. They will be retired as soon as Redux includes equivalent changes. Thanks to the Redux team
 for keeping KSP2 going.
 

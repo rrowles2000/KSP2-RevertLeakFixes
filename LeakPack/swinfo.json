@@ -1,0 +1,14 @@
+{
+  "spec": "2.0",
+  "mod_id": "LeakPack",
+  "name": "Leak Pack",
+  "author": "rrowles2000",
+  "description": "Frees memory the game keeps after a flight, a revert, a visit to the VAB or a return to the main menu: all the memory leak fixes in one mod, each with its own switch in the settings.",
+  "source": "https://github.com/rrowles2000/KSP2-RevertLeakFixes",
+  "version": "0.1.0",
+  "version_check": "",
+  "ksp2_version": { "min": "0.2.9", "max": "*" },
+  "dependencies": [ { "id": "SpaceWarp2", "version": { "min": "2.0.0", "max": "*" } } ],
+  "conflicts": [],
+  "main_assembly": "LeakPack.dll"
+}
